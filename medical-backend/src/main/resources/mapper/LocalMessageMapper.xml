@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medical.backend.mapper.LocalMessageMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO local_message (content, status, retry_count, trace_id, create_time, update_time)
+        VALUES (#{content}, #{status}, #{retryCount}, #{traceId}, NOW(), NOW())
+    </insert>
+    
+    <select id="selectPendingMessages" resultType="com.medical.backend.entity.LocalMessage">
+        SELECT id, content, status, retry_count, trace_id, create_time, update_time
+        FROM local_message 
+        WHERE status = 'PENDING'
+        ORDER BY create_time ASC
+        LIMIT #{limit}
+    </select>
+    
+    <update id="updateStatus">
+        UPDATE local_message 
+        SET status = #{status}, 
+            retry_count = #{retryCount},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
