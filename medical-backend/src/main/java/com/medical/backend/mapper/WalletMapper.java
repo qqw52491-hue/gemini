@@ -10,4 +10,7 @@ public interface WalletMapper {
     Wallet selectByUserId(Long userId);
 
     int decreaseBalance(@Param("userId") Long userId, @Param("amount") BigDecimal amount);
+
+    // Pessimistic Lock
+    Wallet selectByUserIdForUpdate(Long userId);
 }

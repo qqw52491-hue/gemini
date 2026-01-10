@@ -14,4 +14,7 @@ public interface OrdersMapper {
     // transitioned from expectedOldStatus)
     int updateStatus(@Param("id") Long id, @Param("newStatus") Integer newStatus,
             @Param("oldStatus") Integer oldStatus);
+
+    // Pessimistic Lock
+    Orders selectByIdForUpdate(Long id);
 }

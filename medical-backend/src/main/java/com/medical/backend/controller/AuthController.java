@@ -17,6 +17,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@lombok.extern.slf4j.Slf4j
 public class AuthController {
 
     @Autowired
@@ -27,6 +28,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public Mono<ResponseEntity<AuthResponse>> login(@RequestBody AuthRequest request) {
+        log.info("用户尝试登录: username={}", request.getUsername());
         // Fallback for initial admin if DB is empty or for easy access
         if ("admin".equals(request.getUsername()) && "password".equals(request.getPassword())) {
             // Ensure admin exists in DB if you want strict logic later,

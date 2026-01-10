@@ -58,17 +58,16 @@ public class ForumService {
         return new CursorResponse<>(list, total, nextCursor, hasMore);
     }
 
-    public void auditPost(Long id, String status, String comment) {
-        // Optimistic Locking: Read first
-        ForumPost post = forumPostMapper.selectById(id);
-        if (post == null) {
-            throw new RuntimeException("Post not found");
-        }
+    public void auditPost(Long id, String status, String comment, Integer version) {
+        // Optimistic Locking: Directly update with expected version
+        // No need to SELECT first, just try to update.
+        int rows = forumPostMapper.updateStatusAndComment(id, status, comment, version);
 
-        int rows = forumPostMapper.updateStatusAndComment(id, status, comment, post.getVersion());
         if (rows == 0) {
-            // Version mismatch or deleted
-            throw new RuntimeException("Data has been modified by others, please refresh and try again.");
+            // This means either:
+            // 1. Post ID Not Found
+            // 2. Version mismatch (Someone else updated it)
+            throw new RuntimeException("Data has been modified by others (Optimistic Lock Failure), please refresh.");
         }
     }
 }

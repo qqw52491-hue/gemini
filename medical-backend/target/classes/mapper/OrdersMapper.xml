@@ -4,19 +4,50 @@
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO orders (user_id, amount, status, create_time, update_time)
-        VALUES (#{userId}, #{amount}, #{status}, NOW(), NOW())
+        VALUES ( #{userId},
+        #{amount},
+        #{status},
+        NOW(), NOW())
     </insert>
     
     <select id="selectById" resultType="com.medical.backend.entity.Orders">
-        SELECT id, user_id, amount, status, create_time, update_time
-        FROM orders WHERE id = #{id}
+        SELECT
+            id,
+            user_id,
+            amount,
+            status,
+            create_time,
+            update_time
+        FROM
+            orders
+        WHERE
+            id = #{id}
+    </select>
+
+    <select id="selectByIdForUpdate" resultType="com.medical.backend.entity.Orders">
+        SELECT
+            id,
+            user_id,
+            amount,
+            status,
+            create_time,
+            update_time
+        FROM
+            orders
+        WHERE
+            id = #{id}
+        FOR
+        UPDATE
     </select>
     
     <update id="updateStatus">
-        UPDATE orders 
-        SET status = #{newStatus},
-            update_time = NOW()
-        WHERE id = #{id} AND status = #{oldStatus}
+        UPDATE orders
+        SET
+            status = #{newStatus},
+        update_time = NOW()
+        WHERE
+            id = #{id}
+        AND status = #{oldStatus}
     </update>
 
 </mapper>

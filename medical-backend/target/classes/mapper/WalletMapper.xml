@@ -3,13 +3,36 @@
 <mapper namespace="com.medical.backend.mapper.WalletMapper">
 
     <select id="selectByUserId" resultType="com.medical.backend.entity.Wallet">
-        SELECT id, user_id, balance FROM wallet WHERE user_id = #{userId}
+        SELECT
+            id,
+            user_id,
+            balance
+        FROM
+            wallet
+        WHERE
+            user_id = #{userId}
+    </select>
+
+    <select id="selectByUserIdForUpdate" resultType="com.medical.backend.entity.Wallet">
+        SELECT
+            id,
+            user_id,
+            balance
+        FROM
+            wallet
+        WHERE
+            user_id = #{userId}
+        FOR
+        UPDATE
     </select>
     
     <update id="decreaseBalance">
-        UPDATE wallet 
-        SET balance = balance - #{amount}
-        WHERE user_id = #{userId} AND balance >= #{amount}
+        UPDATE wallet
+        SET
+            balance = balance - #{amount}
+        WHERE
+            user_id = #{userId}
+        AND balance >= #{amount}
     </update>
 
 </mapper>

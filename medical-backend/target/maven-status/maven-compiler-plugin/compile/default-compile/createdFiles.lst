@@ -26,13 +26,16 @@ com/medical/backend/grpc/lib/UserRequestOrBuilder.class
 com/medical/backend/mapper/UserMapper.class
 com/medical/backend/service/UserService.class
 com/medical/backend/aspect/RateLimitAspect.class
+com/medical/backend/mapper/CommentMapper.class
 com/medical/backend/grpc/lib/UserRequest.class
 com/medical/backend/controller/SystemMonitorController.class
 com/medical/backend/grpc/lib/UserResponse.class
 com/medical/backend/job/MessageRelayJob.class
+com/medical/backend/controller/CommentController.class
 com/medical/backend/grpc/lib/UserServiceGrpc$AsyncService.class
 com/medical/backend/mapper/AppointmentMapper.class
 com/medical/backend/filter/TraceWebFilter.class
+com/medical/backend/entity/Comment.class
 com/medical/backend/service/grpc/GrpcUserService.class
 com/medical/backend/service/IdempotentTokenService.class
 com/medical/backend/service/TransactionDemoService$LocalMessageCreatedEvent.class
@@ -52,6 +55,7 @@ com/medical/backend/mapper/RemoteOpLogMapper.class
 com/medical/backend/annotation/IdempotentToken.class
 com/medical/backend/grpc/lib/UserServiceGrpc$1.class
 com/medical/backend/service/rpc/ExternalUserService.class
+com/medical/backend/service/CommentService.class
 com/medical/backend/grpc/lib/UserServiceGrpc$UserServiceMethodDescriptorSupplier.class
 com/medical/backend/grpc/lib/UserResponse$1.class
 com/medical/backend/annotation/RateLimit.class

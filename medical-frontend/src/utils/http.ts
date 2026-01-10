@@ -46,7 +46,7 @@ function isWriteMethod(method: string | undefined): boolean {
 // ==================== Axios 实例配置 ====================
 
 const http = axios.create({
-    baseURL: 'http://localhost:8080', // Backend URL
+    baseURL: 'http://localhost:8081', // Backend URL
     timeout: 10000,
 })
 
@@ -160,7 +160,7 @@ http.interceptors.response.use(
                 }
 
                 // Call refresh endpoint
-                const r = await axios.post('http://localhost:8080/api/auth/refresh', { refreshToken }, {
+                const r = await axios.post('http://localhost:8081/api/auth/refresh', { refreshToken }, {
                     signal: controller.signal
                 })
 

@@ -48,9 +48,15 @@ public class ForumController {
 
     // Audit post (Teacher)
     @PutMapping("/{id}/audit")
-    public void auditPost(@PathVariable Long id, @RequestBody Map<String, String> payload) {
-        String status = payload.get("status");
-        String comment = payload.get("comment");
-        forumService.auditPost(id, status, comment);
+    public void auditPost(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
+        String status = (String) payload.get("status");
+        String comment = (String) payload.get("comment");
+        Integer version = (Integer) payload.get("version"); // Frontend MUST pass this
+
+        if (version == null) {
+            throw new IllegalArgumentException("Version is required for optimistic locking");
+        }
+
+        forumService.auditPost(id, status, comment, version);
     }
 }

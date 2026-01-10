@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot - SkyWalking",
+            "request": "launch",
+            "mainClass": "com.medical.backend.MedicalBackendApplication",
+            "projectName": "medical-backend",
+            "vmArgs": [
+                "-Dserver.port=8081",
+                "-javaagent:${workspaceFolder}/skywalking-agent/skywalking-agent.jar",
+                "-Dskywalking.agent.service_name=medical-backend",
+                "-Dskywalking.collector.backend_service=192.168.0.200:11800",
+                "-Dskywalking.logging.output=CONSOLE",
+                "-Dorg.apache.skywalking.apm.dependencies.net.bytebuddy.experimental=true"
+            ]
+        }
+    ]
+}

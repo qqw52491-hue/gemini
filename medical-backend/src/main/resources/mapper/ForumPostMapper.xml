@@ -36,7 +36,7 @@
         <where>
             is_deleted = 0
             <if test="cursor != null">
-                AND id & lt; #{cursor}
+                AND id &lt; #{cursor}
             </if>
         </where>
         ORDER BY id DESC
@@ -54,7 +54,7 @@
             author = #{author}
         AND is_deleted = 0
         <if test="cursor != null">
-            AND id & lt; #{cursor}
+            AND id &lt; #{cursor}
         </if>
         ORDER BY id DESC
         LIMIT #{limit}
